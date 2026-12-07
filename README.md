@@ -396,7 +396,7 @@ tests/                   unittest suite
 python3 -m unittest -v
 ```
 
-The tests are self-contained: every test uses a temporary home and data directory (with a space and a quote in its name), so your real install and your agents' real config files aren't touched. They run the generated hook commands through `sh`, `bash` and PowerShell with real payloads, with the app present and deleted. CI runs them on macOS, Ubuntu and Windows with Python 3.9 and the latest Python 3.
+The tests are self-contained: every test uses a temporary home and data directory (with a space and a quote in its name), so your real install and your agents' real config files aren't touched. They run the generated hook commands through `sh`, `bash` and PowerShell with real payloads, with the app present and deleted. CI runs them on macOS, Ubuntu and Windows with every Python that still gets fixes upstream (3.11 to 3.15), and on macOS with 3.9 too, since that is the `/usr/bin/python3` Apple ships.
 
 To use a data directory other than the default, set `PERTURBATION_HOME`.
 
