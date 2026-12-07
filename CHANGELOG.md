@@ -3,6 +3,18 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-07
+
+Ready for the Chrome Web Store. Nothing changes for an existing install.
+
+### Added
+
+- **`webstore/`, everything a Chrome Web Store submission needs.** `webstore/pack.py` builds the ZIP to upload, `dist/perturbation-<version>-webstore.zip`. It holds `extension/` byte for byte, except that the manifest loses its `key`, which the store refuses on a first upload, and the build stops if the manifest breaks one of the store's limits. `--key-pem` adds the private key as `key.pem` for a first upload that tries to keep the extension ID. It first checks that the key is the private half of the manifest `key`. Next to the script are the screenshot and the small promo tile the store requires. `webstore/README.md` holds the listing text, the privacy answers, and how to check the store's item ID against the one the native host allows.
+
+### Changed
+
+- **The extension's description is shorter:** 118 characters instead of 134, without "on this machine". The store allows 132, and shows the description as the listing summary.
+
 ## [1.3.0] - 2026-09-25
 
 Any Chromium browser, not only Chrome. The installer asks which ones, registers each separately, and takes the registration away from the ones you untick.
@@ -108,6 +120,8 @@ The first release. It replaces four shipped projects, one per agent, with one re
 - Notifications are sent only when a session's stored state changes, for every agent. The predecessors notified on every qualifying event.
 - Its own identifiers: native host `com.tpojka.perturbation`, extension ID `jbibmafopagpblieglanmabkegglkpgo`, data directory `Perturbation`, app `perturbation.pyz`, config marker `perturbation.pyz`, env vars `PERTURBATION_*`.
 
+[1.3.1]: https://github.com/Tpojka/perturbation/releases/tag/v1.3.1
+[1.3.0]: https://github.com/Tpojka/perturbation/releases/tag/v1.3.0
 [1.2.2]: https://github.com/Tpojka/perturbation/releases/tag/v1.2.2
 [1.2.1]: https://github.com/Tpojka/perturbation/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Tpojka/perturbation/releases/tag/v1.2.0
