@@ -51,7 +51,7 @@ Perturbation puts one lamp in the browser toolbar for every AI coding agent on y
 
 Only one lamp is ever lit, and the fill pattern carries the meaning on its own: solid is busy, dotted needs you, a ring is free, dashes are disconnected. Hover over the lamp for a per-agent summary. Click it for one row per agent, with a switch that mutes that agent's desktop notifications, and drag the rows into the order you want.
 
-Watches Claude Code, Codex CLI, GitHub Copilot CLI, Antigravity CLI, opencode, Goose and Qwen Code.
+It works with seven popular command-line coding agents. The website lists them, with what the lamp shows for each.
 
 REQUIRES THE FREE PERTURBATION INSTALLER
 The extension cannot see your agents by itself. A small open-source program, installed separately from https://perturbation.tpojka.com (macOS, Ubuntu/Linux and Windows, Python 3.9 or newer), adds hooks to the agents you choose and reports their state to the extension through native messaging. Without it the lamp stays grey.
