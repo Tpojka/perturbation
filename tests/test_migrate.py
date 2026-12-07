@@ -26,7 +26,7 @@ def plant_predecessors():
         for host in ("com.tpojka.claudication", "com.tpojka.antigravalgia"):
             directory = browsers.base.host_dir(browsers.get("chrome"))
             directory.mkdir(parents=True, exist_ok=True)
-            write_json(directory / f"{host}.json", system.host_manifest("/x/host", host, "old"))
+            write_json(directory / f"{host}.json", system.host_manifest("/x/host", host, ["old"]))
 
 
 class MigrateTest(IsolatedTestCase):

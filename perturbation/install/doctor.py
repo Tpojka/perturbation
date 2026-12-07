@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .. import EXTENSION_ID, __version__, agents, browsers, config, paths
+from .. import EXTENSION_ID, STORE_EXTENSION_ID, __version__, agents, browsers, config, paths
 from ..agents.base import Check, describe
 from . import system
 
@@ -86,11 +86,13 @@ def _manifest_checks(module, path):
         return [Check(False, f"{module.NAME}: {describe(path)} is unreadable")]
     launcher = manifest.get("path", "")
     exists = bool(launcher) and Path(launcher).is_file()
-    origin = f"chrome-extension://{EXTENSION_ID}/"
-    return [
-        Check(exists, f"{module.NAME}: host launcher {describe(launcher)} {'exists' if exists else 'is missing'}"),
-        Check(origin in manifest.get("allowed_origins", []), f"{module.NAME}: manifest allows extension {EXTENSION_ID}"),
-    ]
+    allowed = manifest.get("allowed_origins", [])
+    checks = [Check(exists, f"{module.NAME}: host launcher {describe(launcher)} {'exists' if exists else 'is missing'}")]
+    for extension_id, copy in ((EXTENSION_ID, "unpacked"), (STORE_EXTENSION_ID, "Chrome Web Store")):
+        ok = f"chrome-extension://{extension_id}/" in allowed
+        verdict = "allows" if ok else "doesn't allow"
+        checks.append(Check(ok, f"{module.NAME}: manifest {verdict} the {copy} extension {extension_id}" + ("" if ok else "; run the installer again")))
+    return checks
 
 
 def _running_check():

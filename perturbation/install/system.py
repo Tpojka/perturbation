@@ -3,7 +3,7 @@ import shlex
 import sys
 from pathlib import Path
 
-from .. import EXTENSION_ID, HOST_NAME, NAME, browsers, paths
+from .. import EXTENSION_IDS, HOST_NAME, NAME, browsers, paths
 from ..browsers import base
 
 LABELS = {"darwin": "macOS", "linux": "Ubuntu/Linux", "win32": "Windows"}
@@ -86,13 +86,13 @@ def write_host_launcher(app):
     return launcher
 
 
-def host_manifest(launcher, host_name=HOST_NAME, extension_id=EXTENSION_ID):
+def host_manifest(launcher, host_name=HOST_NAME, extension_ids=EXTENSION_IDS):
     return {
         "name": host_name,
         "description": f"{NAME}: coding agent status in the browser",
         "path": str(launcher),
         "type": "stdio",
-        "allowed_origins": [f"chrome-extension://{extension_id}/"],
+        "allowed_origins": [f"chrome-extension://{extension_id}/" for extension_id in extension_ids],
     }
 
 

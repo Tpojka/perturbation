@@ -261,7 +261,7 @@ class InstallTest(InstallerTestCase):
         (manifest_path,) = system.registered_manifests()
         manifest = json.loads(manifest_path.read_text())
         self.assertEqual(manifest["name"], "com.tpojka.perturbation")
-        self.assertEqual(manifest["allowed_origins"], ["chrome-extension://jbibmafopagpblieglanmabkegglkpgo/"])
+        self.assertEqual(manifest["allowed_origins"], ["chrome-extension://jbibmafopagpblieglanmabkegglkpgo/", "chrome-extension://paljjiahmjdecmamlpbhnhgmmegoildo/"])
         # Chrome runs the manifest's path with the extension origin as the argument.
         proc = subprocess.Popen([manifest["path"], "chrome-extension://test/"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         try:

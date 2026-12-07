@@ -1,22 +1,22 @@
 """Build the ZIP to upload to the Chrome Web Store, without touching extension/.
 
-    python3 webstore/pack.py                                  # every upload
-    python3 webstore/pack.py --key-pem perturbation-extension.pem   # first upload only, see webstore/README.md
+    python3 webstore/pack.py
 
 The ZIP holds extension/ byte for byte, with one difference: manifest.json loses its "key". The key pins the
-extension ID for Load unpacked, and the store refuses it on a first upload because the store assigns the ID.
+extension ID for Load unpacked; the store gave its copy an ID of its own (see webstore/README.md).
 """
 import argparse
 import base64
 import hashlib
 import json
-import shutil
-import subprocess
 import sys
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from perturbation import STORE_EXTENSION_ID  # noqa: E402
+
 EXTENSION = ROOT / "extension"
 DIST = ROOT / "dist"
 
@@ -57,29 +57,13 @@ def store_manifest(extension):
     return manifest, key
 
 
-def pem_public_key(pem):
-    """The DER public key of a private key file, read with openssl so no Python package is needed."""
-    if not shutil.which("openssl"):
-        raise Problem("openssl is needed to check that the .pem matches the manifest key")
-    done = subprocess.run(["openssl", "pkey", "-in", str(pem), "-pubout", "-outform", "DER"], capture_output=True)
-    if done.returncode != 0:
-        raise Problem(f"{pem} is not a private key openssl can read")
-    return done.stdout
-
-
 def files(extension):
     return sorted(p for p in extension.rglob("*") if p.is_file() and not any(part.startswith(".") for part in p.relative_to(extension).parts))
 
 
-def build(extension=EXTENSION, dist=DIST, key_pem=None):
+def build(extension=EXTENSION, dist=DIST):
     manifest, key = store_manifest(extension)
-    if key_pem is not None:
-        if key is None:
-            raise Problem("--key-pem needs the manifest's key, to check the .pem against it")
-        if extension_id(pem_public_key(key_pem)) != extension_id(base64.b64decode(key)):
-            raise Problem(f"{key_pem} is not the private half of the manifest key: the store would assign another ID")
-    suffix = "-first-upload" if key_pem is not None else ""
-    out = dist / f"perturbation-{manifest['version']}-webstore{suffix}.zip"
+    out = dist / f"perturbation-{manifest['version']}-webstore.zip"
     dist.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for path in files(extension):
@@ -88,25 +72,20 @@ def build(extension=EXTENSION, dist=DIST, key_pem=None):
                 z.writestr(name, json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
             else:
                 z.write(path, name)
-        if key_pem is not None:
-            z.write(key_pem, "key.pem")
     return out, (extension_id(base64.b64decode(key)) if key else None)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Build the Chrome Web Store ZIP from extension/.")
-    parser.add_argument("--key-pem", type=Path, help="first upload only: add this private key as key.pem, to ask the store to keep the extension ID")
-    args = parser.parse_args(argv)
+    parser.parse_args(argv)
     try:
-        out, unpacked_id = build(key_pem=args.key_pem)
+        out, unpacked_id = build()
     except Problem as problem:
         print(f"error: {problem}", file=sys.stderr)
         return 1
     print(f"Built {out.relative_to(ROOT)}")
     if unpacked_id:
-        print(f"The native host allows extension {unpacked_id}. Check the store's Item ID against it before you submit.")
-    if args.key_pem is not None:
-        print("This ZIP holds the private key: upload it once, as a draft, and never keep it or reuse it for updates.")
+        print(f"The native host allows the unpacked extension {unpacked_id} and the store's {STORE_EXTENSION_ID}.")
     return 0
 
 

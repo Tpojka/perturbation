@@ -18,24 +18,9 @@ The screenshot is the real popup (`popup.css`, `popup.js`) rendered with sample 
 
 ## 1. The extension ID
 
-The native host accepts exactly one extension: `allowed_origins` is `chrome-extension://jbibmafopagpblieglanmabkegglkpgo/` (`EXTENSION_ID` in `perturbation/__init__.py`). A store-installed copy with any other ID gets "Access to the specified native messaging host is forbidden", and its lamp stays grey.
+The store item is `paljjiahmjdecmamlpbhnhgmmegoildo`. The store assigned that ID at the first upload, on 7 December 2026, and it never changes. That upload also carried the private key as `key.pem`, to keep the unpacked ID `jbibmafopagpblieglanmabkegglkpgo`, and the store ignored it.
 
-The store fixes an item's ID at its first upload, and it never changes after that. There are two ways to handle that:
-
-**A. Try to keep the ID.** Build a first-upload ZIP that also holds the private key as `key.pem`:
-
-```sh
-python3 webstore/pack.py --key-pem perturbation-extension.pem
-```
-
-`pack.py` checks that the `.pem` is the private half of the manifest `key` before it writes `dist/perturbation-<version>-webstore-first-upload.zip`. In the past the store read `key.pem` and derived the item's ID from it. Google no longer documents this, and reports since 2023 are mixed, so check the result before you submit anything:
-
-1. Upload that ZIP as a new item, and do **not** submit it for review.
-2. Compare the Item ID the dashboard shows with `jbibmafopagpblieglanmabkegglkpgo`.
-3. If they match, delete the first-upload ZIP. Every later upload uses the plain ZIP, without `key.pem`.
-4. If they differ, the store ignored the key, and that draft's package may still contain it. Delete the draft item without ever publishing it, and follow B.
-
-**B. Accept the store's ID.** Upload the plain ZIP (`python3 webstore/pack.py`). The store version then has a new ID, and the host refuses it until the installer allows that ID as well. That is a code change, which is not made here: `host_manifest` in `perturbation/install/system.py`, the origin check in `perturbation/install/doctor.py`, and a release of the installer. Load unpacked keeps `jbibmafopagpblieglanmabkegglkpgo`, so both IDs would have to be allowed.
+Since 1.3.2 the native host accepts both copies: `allowed_origins` lists the unpacked ID (`EXTENSION_ID`, fixed by the manifest `key`) and the store's (`STORE_EXTENSION_ID`), both in `perturbation/__init__.py`. A host installed by 1.3.1 or earlier allows only the unpacked one. The store copy then gets "Access to the specified native messaging host is forbidden" and its lamp stays grey until the installer runs again, and `doctor` names the missing ID.
 
 ## 2. Package
 

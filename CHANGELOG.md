@@ -3,6 +3,19 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] - 2026-12-07
+
+The native host accepts the Chrome Web Store's copy of the extension. Run the installer again to get it.
+
+### Changed
+
+- **The native host allows two extensions:** the unpacked copy, `jbibmafopagpblieglanmabkegglkpgo`, as before, and the Chrome Web Store's copy, `paljjiahmjdecmamlpbhnhgmmegoildo`. The store gave its copy an ID of its own at the first upload and ignored the key that was meant to keep the old one. Until the installer runs again, a host from an earlier version refuses the store copy, and its lamp stays grey.
+- **`doctor` checks each ID separately**, and names the missing one when an older install allows only the unpacked copy.
+
+### Removed
+
+- **`webstore/pack.py --key-pem`.** The store item exists and its ID is fixed, so the option could only put the private key into a ZIP for nothing.
+
 ## [1.3.1] - 2026-12-07
 
 Ready for the Chrome Web Store. Nothing changes for an existing install.
@@ -120,6 +133,7 @@ The first release. It replaces four shipped projects, one per agent, with one re
 - Notifications are sent only when a session's stored state changes, for every agent. The predecessors notified on every qualifying event.
 - Its own identifiers: native host `com.tpojka.perturbation`, extension ID `jbibmafopagpblieglanmabkegglkpgo`, data directory `Perturbation`, app `perturbation.pyz`, config marker `perturbation.pyz`, env vars `PERTURBATION_*`.
 
+[1.3.2]: https://github.com/Tpojka/perturbation/releases/tag/v1.3.2
 [1.3.1]: https://github.com/Tpojka/perturbation/releases/tag/v1.3.1
 [1.3.0]: https://github.com/Tpojka/perturbation/releases/tag/v1.3.0
 [1.2.2]: https://github.com/Tpojka/perturbation/releases/tag/v1.2.2

@@ -57,3 +57,11 @@ class DoctorTest(IsolatedTestCase):
         data["hooks"]["Stop"][0]["hooks"][0]["command"] = "python3 '/old/perturbation.pyz' hook codex || true"
         write_json(codex.hooks_path(), data)
         self.assertTrue(any("old command" in f for f in self.failures()))
+
+    def test_a_host_that_refuses_the_store_copy_is_flagged(self):
+        self.run_installer("1", "--agents", "claude")
+        (manifest_path,) = system.registered_manifests()
+        manifest = read_json(manifest_path)
+        manifest["allowed_origins"] = ["chrome-extension://jbibmafopagpblieglanmabkegglkpgo/"]  # as 1.3.1 wrote it
+        write_json(manifest_path, manifest)
+        self.assertEqual(self.failures(), ["Google Chrome: manifest doesn't allow the Chrome Web Store extension paljjiahmjdecmamlpbhnhgmmegoildo; run the installer again"])
