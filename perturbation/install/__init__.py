@@ -19,7 +19,7 @@ import tempfile
 import zipapp
 from pathlib import Path
 
-from .. import __version__, agents, browsers, config, notify, paths, state
+from .. import STORE_URL, __version__, agents, browsers, config, notify, paths, state
 from ..agents.base import ConfigError, describe
 from . import doctor, menu, migrate, system
 
@@ -246,15 +246,26 @@ def _register_browsers(chosen, app):
         print("! No browser is registered, so the lamp has nothing to talk to.")
 
 
+# Browsers that ask before they take an extension from the Chrome Web Store.
+OTHER_STORE_BROWSERS = ("edge", "opera")
+
+
 def _next_steps(chosen):
-    """The closing instructions, one line per browser: the extension is always loaded by hand."""
-    pages = "\n".join(f"    {b.NAME}: {b.PAGE}" for b in browsers.some(chosen))
+    """The closing instructions: the lamp from the Chrome Web Store, or loaded unpacked, per browser."""
+    picked = browsers.some(chosen)
+    pages = "\n".join(f"    {b.NAME}: {b.PAGE}" for b in picked)
+    asking = [b.NAME for b in picked if b.ID in OTHER_STORE_BROWSERS]
+    allow = f"\n    ({' and '.join(asking)} first {'asks' if len(asking) == 1 else 'ask'} you to allow extensions from other stores.)" if asking else ""
     return f"""
-Next, in each browser below: open its extensions page, turn on Developer mode, click "Load unpacked"
-and pick this folder itself (not the folder above it):
-    {paths.extension_dir()}
+Next, add the lamp to each of these browsers, and pin it to the toolbar:
 {pages}
-Then pin the lamp to the toolbar. Restart running agent sessions so they load the hooks."""
+From the Chrome Web Store:
+    {STORE_URL}{allow}
+Or unpacked: on the extensions page, turn on Developer mode, click "Load unpacked" and pick this
+folder itself (not the folder above it):
+    {paths.extension_dir()}
+Use one or the other in each browser: both would show two lamps. Restart running agent sessions
+so they load the hooks."""
 
 
 def _remove_predecessors(predecessors):

@@ -215,6 +215,7 @@
       <p class="definition">perturbation (n.): in physics and astronomy, a small disturbance of a system by an outside influence, stated without any judgement of whether the disturbance is welcome.</p>
       <div class="cta">
         <a class="btn primary" href="#install">Install</a>
+        <a class="btn ghost" href="https://chromewebstore.google.com/detail/perturbation/paljjiahmjdecmamlpbhnhgmmegoildo">Chrome Web Store</a>
         <a class="btn ghost" href="https://github.com/Tpojka/perturbation">View on GitHub</a>
       </div>
     </div>
@@ -340,12 +341,13 @@ Let Antigravity show "needs you" alerts? This sets its status line command. [y/N
 
     <h3>Finish in your browser (once per browser)</h3>
     <ol class="steps">
-      <li>Open its extensions page (<code>chrome://extensions</code>, <code>edge://extensions</code>, <code>brave://extensions</code>, …) and turn on <b>Developer mode</b>.</li>
-      <li>Click <b>Load unpacked</b> and pick the <code>extension</code> folder itself, the path the installer printed — not the folder above it.</li>
+      <li>Open <a href="https://chromewebstore.google.com/detail/perturbation/paljjiahmjdecmamlpbhnhgmmegoildo">Perturbation on the Chrome Web Store</a> and click <b>Add to Chrome</b>. Brave, Vivaldi and Arc install it from the same page; Edge and Opera first ask you to allow extensions from other stores.</li>
       <li>Pin <b>Perturbation</b> to the toolbar.</li>
       <li>Restart any running agent sessions so they load the hooks. In Codex, run <code>/hooks</code> and trust the new hooks.</li>
     </ol>
-    <p class="note">The same folder goes into every browser you ticked, and each one gets its own lamp showing the same thing — with a single notification, because that comes from the agent's hook and not from the browser. No Chrome needed: tick Brave alone and Brave alone is registered.</p>
+    <p>The browser updates the extension by itself. The installer is still what connects it to your agents: without it the lamp stays grey. If you loaded the extension by hand before, remove that copy, or the browser shows two lamps; your mute switches and row order carry over.</p>
+    <p>Rather not use the store? Load it by hand instead: on the browser's extensions page (<code>chrome://extensions</code>, <code>edge://extensions</code>, <code>brave://extensions</code>, …) turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick the <code>extension</code> folder itself, the path the installer printed — not the folder above it.</p>
+    <p class="note">The extension goes into every browser you ticked, and each one gets its own lamp showing the same thing — with a single notification, because that comes from the agent's hook and not from the browser. No Chrome needed: tick Brave alone and Brave alone is registered.</p>
 
     <h3 id="browsers">Browsers</h3>
     <p>The installer registers the native host once per browser you tick, and takes the registration away from one you untick. Where each browser looks for it:</p>
@@ -368,7 +370,7 @@ Let Antigravity show "needs you" alerts? This sets its status line command. [y/N
         <thead><tr><th>Message</th><th>Cause</th></tr></thead>
         <tbody>
           <tr><td>Specified native messaging host not found</td><td>That browser has no registration. Run <code>set browsers</code> and include it.</td></tr>
-          <tr><td>Access to the specified native messaging host is forbidden</td><td>The manifest is there but doesn't list this extension's ID. Run the installer again.</td></tr>
+          <tr><td>Access to the specified native messaging host is forbidden</td><td>The manifest is there but doesn't list this extension's ID. A host installed by 1.3.1 or earlier refuses the Chrome Web Store copy. Run the installer again.</td></tr>
           <tr><td>Manifest file is missing or unreadable</td><td><b>Load unpacked</b> was pointed at the data directory instead of the <code>extension</code> folder inside it.</td></tr>
           <tr><td>Not connected, with no message</td><td>The host started and died. <code>python3 -m perturbation.install doctor</code> says which part is missing.</td></tr>
         </tbody>

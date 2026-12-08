@@ -1,5 +1,7 @@
 # Perturbation
 
+**[Add the lamp from the Chrome Web Store](https://chromewebstore.google.com/detail/perturbation/paljjiahmjdecmamlpbhnhgmmegoildo)**: free, and it updates itself. It still needs the [installer](#install), which connects it to your agents.
+
 One browser toolbar lamp for every coding agent on your machine, with optional desktop notifications. It answers one question at a glance: **is any agent busy, and how many sessions are occupied?** It works on macOS, Ubuntu/Linux and Windows.
 
 Website: <https://perturbation.tpojka.com>
@@ -99,7 +101,21 @@ Everything is copied into a per-user data directory, so you can move or delete t
 | Ubuntu/Linux | `~/.local/share/perturbation` (or `$XDG_DATA_HOME/perturbation`) |
 | Windows | `%LOCALAPPDATA%\Perturbation` |
 
-Then load the extension from that directory, once per browser:
+Then add the extension to each browser you ticked.
+
+### From the Chrome Web Store (recommended)
+
+1. Open [Perturbation on the Chrome Web Store](https://chromewebstore.google.com/detail/perturbation/paljjiahmjdecmamlpbhnhgmmegoildo) and click **Add to Chrome**. Brave, Vivaldi and Arc install it from the same page; Edge and Opera first ask you to allow extensions from other stores.
+2. Pin **Perturbation** to the toolbar: click the puzzle icon to the right of the address bar, then the pin next to **Perturbation**.
+3. Restart any running agent sessions so they load the hooks.
+
+The browser updates the extension by itself when a new version comes out. The installer is still what connects it to your agents: without it the lamp stays grey.
+
+> If you loaded the extension by hand before, remove that copy on the browser's extensions page, or the browser shows two lamps. Your mute switches and row order carry over, because the native host keeps them, not the extension.
+
+### By hand: Load unpacked
+
+If you'd rather not use the store, load the extension from the data directory, once per browser:
 
 1. Open the browser's extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, `opera://extensions`, `vivaldi://extensions`) and turn on **Developer mode**.
 2. Click **Load unpacked** and select the `extension` folder **itself**, inside the data directory — not the data directory above it, which has no `manifest.json` and is rejected with "Manifest file is missing or unreadable". The installer prints the exact path.
@@ -108,11 +124,11 @@ Then load the extension from that directory, once per browser:
 
 On macOS the file picker hides `~/Library`: press **Cmd+Shift+G** and paste the path the installer printed.
 
-The same unpacked folder is loaded into every browser, and the extension keeps the same ID in all of them, because `extension/manifest.json` carries a fixed `key`.
+The same unpacked folder is loaded into every browser, and the extension keeps the same ID in all of them, because `extension/manifest.json` carries a fixed `key`. The store's copy has an ID of its own, and the native host accepts both.
 
 ### Browsers
 
-The installer registers the native host once per browser you tick, and takes the registration away from browsers you untick. The extension itself is always loaded by hand, per browser.
+The installer registers the native host once per browser you tick, and takes the registration away from browsers you untick. The extension itself is added per browser, from the store or by hand.
 
 | OS | Where a browser reads the host manifest |
 | --- | --- |
@@ -140,7 +156,7 @@ The popup prints the browser's own error. What each one means:
 | Message | Cause |
 | --- | --- |
 | Specified native messaging host not found | That browser has no registration. Run `set browsers` and include it. |
-| Access to the specified native messaging host is forbidden | The manifest is there but doesn't list this extension's ID. Run the installer again. |
+| Access to the specified native messaging host is forbidden | The manifest is there but doesn't list this extension's ID. A host installed by 1.3.1 or earlier refuses the Chrome Web Store copy. Run the installer again. |
 | Manifest file is missing or unreadable | **Load unpacked** was pointed at the data directory instead of the `extension` folder inside it. |
 | Native host not connected, with no message | The host was started and died. `python3 -m perturbation.install doctor` says which part is missing. |
 

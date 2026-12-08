@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Perturbation is on the Chrome Web Store: <https://chromewebstore.google.com/detail/perturbation/paljjiahmjdecmamlpbhnhgmmegoildo>.
+
+### Changed
+
+- **The installer's closing steps lead with the Chrome Web Store.** It lists the browsers you ticked, gives the store link, and keeps "Load unpacked" with the folder as the alternative, adding that using both shows two lamps. Edge and Opera, which ask before they take an extension from another store, get a note saying so.
+- **The README and the website lead with the store too:** a link at the top of the README and a button on the site, store-first steps for each browser, "Load unpacked" as the alternative, and a note to remove a hand-loaded copy. Mute switches and row order carry over, because the native host keeps them.
+
 ## [1.3.2] - 2026-12-07
 
 The native host accepts the Chrome Web Store's copy of the extension. Run the installer again to get it.
@@ -133,6 +142,7 @@ The first release. It replaces four shipped projects, one per agent, with one re
 - Notifications are sent only when a session's stored state changes, for every agent. The predecessors notified on every qualifying event.
 - Its own identifiers: native host `com.tpojka.perturbation`, extension ID `jbibmafopagpblieglanmabkegglkpgo`, data directory `Perturbation`, app `perturbation.pyz`, config marker `perturbation.pyz`, env vars `PERTURBATION_*`.
 
+[Unreleased]: https://github.com/Tpojka/perturbation/compare/v1.3.2...HEAD
 [1.3.2]: https://github.com/Tpojka/perturbation/releases/tag/v1.3.2
 [1.3.1]: https://github.com/Tpojka/perturbation/releases/tag/v1.3.1
 [1.3.0]: https://github.com/Tpojka/perturbation/releases/tag/v1.3.0

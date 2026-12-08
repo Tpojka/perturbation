@@ -7,6 +7,7 @@ One browser toolbar lamp for every coding agent on your machine: Claude Code, Co
 > *perturbation* (n.): in physics and astronomy, a small disturbance of a system by an outside influence, stated without any judgement of whether the disturbance is welcome. That is what this does: it interrupts you, sometimes because an agent genuinely needs you and sometimes not, and takes no position on which.
 
 - Website: <https://perturbation.tpojka.com>
+- Chrome Web Store: <https://chromewebstore.google.com/detail/perturbation/paljjiahmjdecmamlpbhnhgmmegoildo>
 - Source: <https://github.com/Tpojka/perturbation>
 
 ---
@@ -95,14 +96,17 @@ Play a sound with notifications? [Y/n]:
 Let Antigravity show "needs you" alerts? This sets its status line command. [y/N]:
 ```
 
-Then load the extension, once per browser you ticked:
+Then add the extension, once per browser you ticked:
 
-1. Open the browser's extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, …) and turn on **Developer mode**.
-2. Click **Load unpacked** and pick the `extension` folder itself, the path the installer printed — not the folder above it.
-3. Pin **Perturbation** to the toolbar.
-4. Restart any running agent sessions so they load the hooks. In Codex, run `/hooks` and trust the new hooks.
+1. Open [Perturbation on the Chrome Web Store](https://chromewebstore.google.com/detail/perturbation/paljjiahmjdecmamlpbhnhgmmegoildo) and click **Add to Chrome**. Brave, Vivaldi and Arc install it from the same page; Edge and Opera first ask you to allow extensions from other stores.
+2. Pin **Perturbation** to the toolbar.
+3. Restart any running agent sessions so they load the hooks. In Codex, run `/hooks` and trust the new hooks.
 
-The same folder is loaded into every browser, and one lamp per browser shows the same thing. You still get a single notification, because notifications come from the agent's hook rather than from the browser. No Chrome needed: tick Brave alone and Brave alone is registered.
+The browser updates the extension by itself. The installer is still what connects it to your agents: without it the lamp stays grey. If you loaded the extension by hand before, remove that copy, or the browser shows two lamps; your mute switches and row order carry over.
+
+Rather not use the store? Load it by hand instead: on the browser's extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`, …) turn on **Developer mode**, click **Load unpacked** and pick the `extension` folder itself, the path the installer printed — not the folder above it.
+
+The extension goes into every browser, and one lamp per browser shows the same thing. You still get a single notification, because notifications come from the agent's hook rather than from the browser. No Chrome needed: tick Brave alone and Brave alone is registered.
 
 
 ### Browsers
@@ -124,7 +128,7 @@ The popup prints the browser's own error. What each one means:
 | Message | Cause |
 | --- | --- |
 | Specified native messaging host not found | That browser has no registration. Run `set browsers` and include it. |
-| Access to the specified native messaging host is forbidden | The manifest is there but doesn't list this extension's ID. Run the installer again. |
+| Access to the specified native messaging host is forbidden | The manifest is there but doesn't list this extension's ID. A host installed by 1.3.1 or earlier refuses the Chrome Web Store copy. Run the installer again. |
 | Manifest file is missing or unreadable | **Load unpacked** was pointed at the data directory instead of the `extension` folder inside it. |
 | Not connected, with no message | The host started and died. `python3 -m perturbation.install doctor` says which part is missing. |
 

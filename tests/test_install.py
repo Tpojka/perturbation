@@ -30,6 +30,14 @@ class InstallTest(InstallerTestCase):
         self.assertFalse(os.path.exists(self.data))
         self.assertFalse(claude.settings_path().exists())
 
+    def test_the_closing_steps_lead_with_the_store(self):
+        out = self.run_installer("1", "--agents", "claude")
+        self.assertIn("https://chromewebstore.google.com/detail/perturbation/paljjiahmjdecmamlpbhnhgmmegoildo", out)
+        self.assertIn(str(paths.extension_dir()), out)  # loading it unpacked stays the alternative
+        self.assertNotIn("other stores", out)  # Chrome takes it from its own store without asking
+        steps = install._next_steps(["edge", "opera"])
+        self.assertIn("Microsoft Edge and Opera first ask you to allow extensions from other stores", steps)
+
     def test_install_is_self_contained_and_works(self):
         out = self.run_installer("2", "--all")
         self.assertTrue(paths.app_file().is_file())

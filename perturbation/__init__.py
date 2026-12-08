@@ -11,3 +11,4 @@ EXTENSION_ID = "jbibmafopagpblieglanmabkegglkpgo"
 STORE_EXTENSION_ID = "paljjiahmjdecmamlpbhnhgmmegoildo"
 # The native host accepts these two extensions and no other.
 EXTENSION_IDS = (EXTENSION_ID, STORE_EXTENSION_ID)
+STORE_URL = f"https://chromewebstore.google.com/detail/perturbation/{STORE_EXTENSION_ID}"
