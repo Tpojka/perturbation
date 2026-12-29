@@ -2,6 +2,7 @@
 
 Claude names the event in the payload (`hook_event_name`), so one command serves every event.
 """
+import os
 import shutil
 
 from . import jsonfile
@@ -123,7 +124,7 @@ def verify():
 def parse(event, payload):
     event = payload.get("hook_event_name")
     session = session_id(payload.get("session_id"))
-    project = project_of(payload.get("cwd"))
+    project = _project(payload.get("cwd"))
     if event == "SessionStart":
         return Update(session, READY, project=project)
     if event in ("UserPromptSubmit", "PreToolUse", "PostToolUse", "PreCompact"):
@@ -142,6 +143,31 @@ def parse(event, payload):
         return Update(session, READY, Notice(READY, "Context compacted"), project)
     if event == "SessionEnd":
         return Update(session, None)
+    return None
+
+
+def _project(cwd):
+    """The project the session was started in, not the folder Claude happens to be in.
+
+    `cwd` follows every `cd`, so a session that looks into another project, or saves its notes, would be
+    announced under that folder's name. CLAUDE_PROJECT_DIR stays where the session began. If that folder has
+    been renamed since, the repository around `cwd` names it; outside any, None keeps the last name seen.
+    """
+    started = os.environ.get("CLAUDE_PROJECT_DIR")
+    if not started:
+        return project_of(cwd)  # an older Claude Code
+    if os.path.isdir(started):
+        return project_of(started)
+    return project_of(_repository(cwd))
+
+
+def _repository(folder):
+    folder = os.path.abspath(str(folder)) if folder else ""
+    while folder:
+        if os.path.exists(os.path.join(folder, ".git")):
+            return folder
+        parent = os.path.dirname(folder)
+        folder = parent if parent != folder else ""
     return None
 
 

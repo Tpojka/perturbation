@@ -12,6 +12,10 @@ Perturbation is on the Chrome Web Store: <https://chromewebstore.google.com/deta
 - **The installer's closing steps lead with the Chrome Web Store.** It lists the browsers you ticked, gives the store link, and keeps "Load unpacked" with the folder as the alternative, adding that using both shows two lamps. Edge and Opera, which ask before they take an extension from another store, get a note saying so.
 - **The README and the website lead with the store too:** a link at the top of the README and a button on the site, store-first steps for each browser, "Load unpacked" as the alternative, and a note to remove a hand-loaded copy. Mute switches and row order carry over, because the native host keeps them.
 
+### Fixed
+
+- **A Claude Code notification names the project its session was started in.** It named the folder Claude happened to be in at that moment, so a session that had looked into another project was announced under that project's name.
+
 ## [1.3.2] - 2026-12-07
 
 The native host accepts the Chrome Web Store's copy of the extension. Run the installer again to get it.

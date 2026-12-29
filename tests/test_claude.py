@@ -1,4 +1,5 @@
 import os
+import tempfile
 from pathlib import Path
 from unittest import mock
 
@@ -94,6 +95,13 @@ class ClaudeParseTest(IsolatedTestCase):
     def parse(self, event, **fields):
         return claude.parse(None, {"hook_event_name": event, "session_id": "abc", "cwd": "/work/project", **fields})
 
+    def setUp(self):
+        super().setUp()
+        environment = mock.patch.dict(os.environ)
+        environment.start()
+        self.addCleanup(environment.stop)
+        os.environ.pop("CLAUDE_PROJECT_DIR", None)  # set when the tests run inside Claude Code
+
     def test_states(self):
         self.assertEqual(self.parse("SessionStart").state, "ready")
         for event in ("UserPromptSubmit", "PreToolUse", "PostToolUse", "PreCompact"):
@@ -102,6 +110,20 @@ class ClaudeParseTest(IsolatedTestCase):
         self.assertIsNone(self.parse("SubagentStop"))
         self.assertEqual(self.parse("Stop").session_id, "abc")
         self.assertEqual(self.parse("Stop").project, "project")
+
+    def test_the_project_is_where_the_session_started(self):
+        """`cwd` follows every `cd`; the name in the notification must not."""
+        with tempfile.TemporaryDirectory() as root:
+            started, other = Path(root, "chaintime"), Path(root, "prudent")
+            for folder in (started, other):
+                Path(folder, ".git").mkdir(parents=True)
+            with mock.patch.dict(os.environ, {"CLAUDE_PROJECT_DIR": str(started)}):
+                self.assertEqual(self.parse("Stop", cwd=str(other)).project, "chaintime")
+                self.assertEqual(self.parse("Stop", cwd=str(Path(root, "memory"))).project, "chaintime")
+            # The folder was renamed while the session ran: the repository it is in now, else the last name seen.
+            with mock.patch.dict(os.environ, {"CLAUDE_PROJECT_DIR": str(Path(root, "wrenchdue"))}):
+                self.assertEqual(self.parse("Stop", cwd=str(Path(started, "test", "shots"))).project, "chaintime")
+                self.assertIsNone(self.parse("Stop", cwd=str(Path(root, "memory"))).project)
 
     def test_stop_notifies_with_the_last_message(self):
         update = self.parse("Stop", last_assistant_message="# Summary\n\nRefactored `state.py`.\nMore.")
